@@ -10,8 +10,9 @@ University of Tehran — SOA/ESB assignment demonstrating a lightweight HTTP med
 | Catalog tool service | `mcp/catalog/server.py` | `127.0.0.1:8091` | Provides `list_items` and `lookup_item` tools |
 | Policy tool service | `mcp/policy/server.py` | `127.0.0.1:8092` | Provides `check_policy` and `audit_summary` tools |
 | Scenario runner | `agents/run_scenario.py` | HTTP client | Sends both catalog and policy requests through the mediator and records decisions |
+| Two-agent orchestrator | `agents/llm_agents.py` | HTTP/LLM client | Runs sequential Agent A (catalog) -> Agent B (policy) flow with deterministic gate (`--mock-llm` or live OpenAI-compatible endpoint) |
 
-The catalog and policy services expose a lightweight, MCP-inspired HTTP tools interface (`/tools/list` and `/tools/call`). They are custom HTTP services, not implementations of the standard MCP JSON-RPC protocol.
+The catalog and policy services expose an MCP `2025-11-25` Streamable HTTP endpoint (`/mcp` with JSON-RPC 2.0 `initialize`, `notifications/initialized`, and `Origin` validation) alongside `/tools/list` and `/tools/call`; mediator tool forwarding currently uses `/tools/call` rather than JSON-RPC `tools/call` over `/mcp`.
 
 ## Requirements
 
