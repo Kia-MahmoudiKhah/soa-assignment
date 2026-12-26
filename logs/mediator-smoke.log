@@ -1,0 +1,21 @@
+﻿HEALTH: {
+  "status": "ok",
+  "service": "synapse-lite-mediator"
+}
+OK: {
+  "status": "mediated",
+  "envelope": {
+    "correlation_id": "932b06be-20c6-461e-b615-762d616d68ca",
+    "route": "catalog",
+    "mediated_at": "2026-12-26T09:56:05.491760+00:00",
+    "payload": {
+      "action": "lookup",
+      "item": "ESB-01"
+    }
+  }
+}
+FAULT: 400 {
+  "fault": "SCHEMA_VALIDATION_FAILED",
+  "detail": "Payload must be a JSON object with a non-empty 'action' field.",
+  "correlation_id": "9a4edf89-183f-4404-86ea-436a1099eee2"
+}

@@ -1,0 +1,12 @@
+.git
+agents
+docs
+logs
+mcp
+mcp-servers
+mediator
+synapse-lite
+--- 
+D:\University\Information Technology\soa-assignment\mcp\catalog
+D:\University\Information Technology\soa-assignment\mcp\policy
+D:\University\Information Technology\soa-assignment\agents\scenario-runner

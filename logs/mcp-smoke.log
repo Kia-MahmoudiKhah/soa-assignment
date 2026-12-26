@@ -1,0 +1,31 @@
+﻿CATALOG_HEALTH {
+  "status": "ok",
+  "server": "mcp-catalog",
+  "tools": 2
+}
+POLICY_HEALTH {
+  "status": "ok",
+  "server": "mcp-policy",
+  "tools": 2
+}
+CATALOG_CALL {
+  "tool": "lookup_item",
+  "result": {
+    "item_id": "MI-470",
+    "record": {
+      "name": "WSO2 Micro Integrator CLI 4.7.0",
+      "tier": "standard",
+      "available": true
+    }
+  }
+}
+POLICY_CALL {
+  "tool": "check_policy",
+  "result": {
+    "ts": "2026-12-26T10:01:44.415991+00:00",
+    "action": "lookup",
+    "risk": "low",
+    "allowed": true,
+    "reason": "approved_by_policy"
+  }
+}

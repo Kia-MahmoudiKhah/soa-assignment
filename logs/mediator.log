@@ -1,0 +1,5 @@
+{"ts": "2026-12-26T09:56:05.491760+00:00", "cid": "932b06be-20c6-461e-b615-762d616d68ca", "route": "catalog", "status": 200, "mode": "local-enrich"}
+{"ts": "2026-12-26T09:56:05.492966+00:00", "cid": "9a4edf89-183f-4404-86ea-436a1099eee2", "route": "catalog", "status": 400, "fault": {"fault": "SCHEMA_VALIDATION_FAILED", "detail": "Payload must be a JSON object with a non-empty 'action' field.", "correlation_id": "9a4edf89-183f-4404-86ea-436a1099eee2"}}
+{"ts": "2026-12-26T10:06:40.475235+00:00", "cid": "74876fda-05c7-4388-9636-7fef018a0bcf", "route": "catalog", "status": 200, "mode": "local-enrich"}
+{"ts": "2026-12-26T10:08:34.908483+00:00", "cid": "da7bda63-16ae-4d77-98e5-c74c72da9e68", "route": "catalog", "status": 200, "mode": "local-enrich"}
+{"ts": "2026-12-26T10:08:34.915395+00:00", "cid": "599686ad-776d-4f28-a840-72c4f85fbfaa", "route": "catalog", "status": 200, "mode": "local-enrich"}

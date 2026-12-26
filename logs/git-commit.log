@@ -1,0 +1,40 @@
+warning: in the working copy of 'docs/git-status.log', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/mi-cli-reference.log', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/mi-login-test.log', LF will be replaced by CRLF the next time Git touches it
+On branch main
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+	new file:   docs/git-status.log
+	new file:   docs/mi-cli-reference.log
+	new file:   docs/mi-login-test.log
+	new file:   docs/pdfs/APStart-studentManual.pdf
+	new file:   docs/pdfs/Apache Camel ESB.pdf
+	new file:   docs/pdfs/Apache Synapse ESB.pdf
+	new file:   docs/pdfs/WSO2 Integrator MI.pdf
+
+[main (root-commit) 202f607] docs: add Phase 1 PDFs and Phase 2 WSO2 MI CLI logs
+ 7 files changed, 37 insertions(+)
+ create mode 100644 docs/git-status.log
+ create mode 100644 docs/mi-cli-reference.log
+ create mode 100644 docs/mi-login-test.log
+ create mode 100644 docs/pdfs/APStart-studentManual.pdf
+ create mode 100644 docs/pdfs/Apache Camel ESB.pdf
+ create mode 100644 docs/pdfs/Apache Synapse ESB.pdf
+ create mode 100644 docs/pdfs/WSO2 Integrator MI.pdf
+commit 202f60760f951ff36eea21a4542862119a6cdf39
+Author: Mohammad Kia Mahmoudi Khah <m.k.mahmoudikhah@gmail.com>
+Date:   Sat Dec 26 13:12:57 2026 +0330
+
+    docs: add Phase 1 PDFs and Phase 2 WSO2 MI CLI logs
+
+ docs/git-status.log                 |   9 +++++++++
+ docs/mi-cli-reference.log           |  19 +++++++++++++++++++
+ docs/mi-login-test.log              |   9 +++++++++
+ docs/pdfs/APStart-studentManual.pdf | Bin 0 -> 14095881 bytes
+ docs/pdfs/Apache Camel ESB.pdf      | Bin 0 -> 4826137 bytes
+ docs/pdfs/Apache Synapse ESB.pdf    | Bin 0 -> 394297 bytes
+ docs/pdfs/WSO2 Integrator MI.pdf    | Bin 0 -> 3739344 bytes
+ 7 files changed, 37 insertions(+)

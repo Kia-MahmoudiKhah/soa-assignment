@@ -1,0 +1,3 @@
+{"ts": "2026-12-26T10:01:44.415991+00:00", "action": "lookup", "risk": "low", "allowed": true, "reason": "approved_by_policy"}
+{"ts": "2026-12-26T10:08:34.912961+00:00", "action": "lookup", "risk": "low", "allowed": true, "reason": "approved_by_policy"}
+{"ts": "2026-12-26T10:08:34.918695+00:00", "action": "delete", "risk": "high", "allowed": false, "reason": "blocked_by_risk_or_action_policy"}
