@@ -15,17 +15,27 @@ LOG_PATH = os.path.join(
     "mediator.log",
 )
 
+# Defaults match the local service ports; environment variables allow overrides.
 ROUTES = {
-    "/mediate/catalog": ("catalog", os.environ.get("CATALOG_URL")),
-    "/mediate/policy": ("policy", os.environ.get("POLICY_URL")),
+    "/mediate/catalog": {
+        "name": "catalog",
+        "url": os.environ.get("CATALOG_URL", "http://127.0.0.1:8091"),
+        "tool": "lookup_item",
+        "required": ("item",),
+    },
+    "/mediate/policy": {
+        "name": "policy",
+        "url": os.environ.get("POLICY_URL", "http://127.0.0.1:8092"),
+        "tool": "check_policy",
+        "required": ("action", "risk"),
+    },
 }
 
 
 def write_log(entry: dict) -> None:
     os.makedirs(os.path.dirname(LOG_PATH), exist_ok=True)
-    line = json.dumps(entry, ensure_ascii=False)
     with open(LOG_PATH, "a", encoding="utf-8") as fh:
-        fh.write(line + "\n")
+        fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
 
 
 def forward_json(target_url: str, payload: dict, correlation_id: str) -> tuple[int, dict]:
@@ -39,9 +49,17 @@ def forward_json(target_url: str, payload: dict, correlation_id: str) -> tuple[i
         },
         method="POST",
     )
-    with urllib.request.urlopen(req, timeout=5) as resp:
-        body = resp.read().decode("utf-8")
-        return resp.status, json.loads(body) if body else {}
+    try:
+        response = urllib.request.urlopen(req, timeout=5)
+    except urllib.error.HTTPError as exc:
+        response = exc
+    with response:
+        body = response.read().decode("utf-8")
+        try:
+            parsed = json.loads(body) if body else {}
+        except json.JSONDecodeError:
+            parsed = {"error": "INVALID_DOWNSTREAM_JSON", "body": body}
+        return response.status, parsed
 
 
 class SynapseLiteHandler(BaseHTTPRequestHandler):
@@ -66,63 +84,78 @@ class SynapseLiteHandler(BaseHTTPRequestHandler):
     def do_POST(self) -> None:
         cid = self.headers.get("X-Correlation-Id") or str(uuid.uuid4())
         ts = datetime.datetime.now(datetime.timezone.utc).isoformat()
-
-        if self.path not in ROUTES:
+        route = ROUTES.get(self.path)
+        if route is None:
             fault = {"fault": "UNKNOWN_ROUTE", "path": self.path, "correlation_id": cid}
             write_log({"ts": ts, "cid": cid, "path": self.path, "status": 404, "fault": fault})
             self._send_json(404, fault, cid)
             return
 
-        route_name, target_url = ROUTES[self.path]
-        content_length = int(self.headers.get("Content-Length", "0"))
-        raw_body = self.rfile.read(content_length) if content_length > 0 else b""
-
+        length = int(self.headers.get("Content-Length", "0"))
+        raw_body = self.rfile.read(length) if length > 0 else b"{}"
         try:
-            payload = json.loads(raw_body.decode("utf-8")) if raw_body else {}
+            payload = json.loads(raw_body.decode("utf-8"))
         except (UnicodeDecodeError, json.JSONDecodeError) as exc:
             fault = {"fault": "INVALID_JSON", "detail": str(exc), "correlation_id": cid}
-            write_log({"ts": ts, "cid": cid, "route": route_name, "status": 400, "fault": fault})
+            write_log({"ts": ts, "cid": cid, "route": route["name"], "status": 400, "fault": fault})
             self._send_json(400, fault, cid)
             return
 
-        if not isinstance(payload, dict) or not payload.get("action"):
+        if not isinstance(payload, dict):
+            payload = {}
+        missing = [key for key in route["required"] if payload.get(key) in (None, "")]
+        if missing:
             fault = {
                 "fault": "SCHEMA_VALIDATION_FAILED",
-                "detail": "Payload must be a JSON object with a non-empty 'action' field.",
+                "detail": "Missing required field(s): " + ", ".join(missing),
                 "correlation_id": cid,
             }
-            write_log({"ts": ts, "cid": cid, "route": route_name, "status": 400, "fault": fault})
+            write_log({"ts": ts, "cid": cid, "route": route["name"], "status": 400, "fault": fault})
             self._send_json(400, fault, cid)
             return
 
         enriched = {
             "correlation_id": cid,
-            "route": route_name,
+            "route": route["name"],
             "mediated_at": ts,
             "payload": payload,
         }
+        downstream_request = {
+            "tool": route["tool"],
+            "arguments": {key: payload[key] for key in route["required"]},
+        }
 
-        if target_url:
-            try:
-                upstream_status, upstream_data = forward_json(target_url, enriched, cid)
-                result = {"status": "mediated", "upstream_status": upstream_status, "response": upstream_data}
-                write_log({"ts": ts, "cid": cid, "route": route_name, "status": 200, "upstream": target_url})
-                self._send_json(200, result, cid)
-                return
-            except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
-                fault = {
-                    "fault": "DOWNSTREAM_UNAVAILABLE",
-                    "route": route_name,
-                    "target_url": target_url,
-                    "detail": str(exc),
-                    "correlation_id": cid,
-                }
-                write_log({"ts": ts, "cid": cid, "route": route_name, "status": 502, "fault": fault})
-                self._send_json(502, fault, cid)
-                return
+        try:
+            upstream_status, upstream_data = forward_json(
+                route["url"] + "/tools/call", downstream_request, cid
+            )
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            fault = {
+                "fault": "DOWNSTREAM_UNAVAILABLE",
+                "route": route["name"],
+                "target_url": route["url"],
+                "detail": str(exc),
+                "correlation_id": cid,
+            }
+            write_log({"ts": ts, "cid": cid, "route": route["name"], "status": 502, "fault": fault})
+            self._send_json(502, fault, cid)
+            return
 
-        write_log({"ts": ts, "cid": cid, "route": route_name, "status": 200, "mode": "local-enrich"})
-        self._send_json(200, {"status": "mediated", "envelope": enriched}, cid)
+        result = {
+            "status": "mediated",
+            "upstream_status": upstream_status,
+            "response": upstream_data,
+            "envelope": enriched,
+        }
+        write_log({
+            "ts": ts,
+            "cid": cid,
+            "route": route["name"],
+            "status": upstream_status,
+            "mode": "forwarded",
+            "upstream": route["url"],
+        })
+        self._send_json(upstream_status, result, cid)
 
     def log_message(self, format: str, *args) -> None:
         sys.stdout.write(f"[mediator] {self.address_string()} - " + format % args + "\n")
