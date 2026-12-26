@@ -57,3 +57,11 @@
 {"ts": "2026-12-26T18:31:06.589469+00:00", "cid": "ac09bb4a-3f4c-4239-a60a-7ea70c414755", "route": "policy", "status": 200, "mode": "forwarded", "upstream": "http://127.0.0.1:8092"}
 {"ts": "2026-12-26T18:31:06.599877+00:00", "cid": "3e8e7323-7885-4e1f-8c38-27570bb3ebc6", "route": "catalog", "status": 200, "mode": "forwarded", "upstream": "http://127.0.0.1:8091"}
 {"ts": "2026-12-26T18:31:06.599877+00:00", "cid": "3e8e7323-7885-4e1f-8c38-27570bb3ebc6", "route": "policy", "status": 200, "mode": "forwarded", "upstream": "http://127.0.0.1:8092"}
+{"ts": "2026-12-26T19:00:02.435157+00:00", "correlation_id": "7ed130bd-ff3c-48df-9451-0d2b0820df1f", "path": "/mediate/catalog", "service": "catalog", "tool": "lookup_item", "upstream_status": 200, "ok": true}
+{"ts": "2026-12-26T19:00:02.435157+00:00", "correlation_id": "7ed130bd-ff3c-48df-9451-0d2b0820df1f", "path": "/mediate/policy", "service": "policy", "tool": "check_policy", "upstream_status": 200, "ok": true}
+{"ts": "2026-12-26T19:00:02.455649+00:00", "correlation_id": "ea83b335-8bd3-468e-96a3-eea0d44490be", "path": "/mediate/catalog", "service": "catalog", "tool": "lookup_item", "upstream_status": 200, "ok": true}
+{"ts": "2026-12-26T19:00:02.455649+00:00", "correlation_id": "ea83b335-8bd3-468e-96a3-eea0d44490be", "path": "/mediate/policy", "service": "policy", "tool": "check_policy", "upstream_status": 200, "ok": true}
+{"ts": "2026-12-26T19:00:02.608086+00:00", "correlation_id": "b4533f1f-353e-4e58-a5e4-bd8717c1819f", "path": "/mediate/catalog", "service": "catalog", "tool": "lookup_item", "upstream_status": 200, "ok": true}
+{"ts": "2026-12-26T19:00:02.611379+00:00", "correlation_id": "b4533f1f-353e-4e58-a5e4-bd8717c1819f", "path": "/mediate/policy", "service": "policy", "tool": "check_policy", "upstream_status": 200, "ok": true}
+{"ts": "2026-12-26T19:00:02.650054+00:00", "correlation_id": "68cdb2e6-cc5a-4ddf-90d0-27d73eab490a", "path": "/mediate/catalog", "service": "catalog", "tool": "lookup_item", "upstream_status": 200, "ok": true}
+{"ts": "2026-12-26T19:00:02.653322+00:00", "correlation_id": "68cdb2e6-cc5a-4ddf-90d0-27d73eab490a", "path": "/mediate/policy", "service": "policy", "tool": "check_policy", "upstream_status": 200, "ok": true}
