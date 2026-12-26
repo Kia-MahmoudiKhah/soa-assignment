@@ -1,0 +1,60 @@
+﻿git : warning: in the working copy of 'logs/git-commit.log', LF will be replaced by CRLF the next time Git touches it
+At line:3 char:3
++   git add -A
++   ~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: in the... Git touches it:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+warning: in the working copy of 'logs/git-push.log', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'logs/git-status.log', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'logs/mi-cli-reference.log', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'logs/mi-login-test.log', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'logs/repo-check.log', LF will be replaced by CRLF the next time Git touches it
+A  agents/run_scenario.py
+A  logs/agent-scenario.jsonl
+A  logs/agent-scenario.log
+A  logs/git-commit.log
+A  logs/git-push.log
+R  docs/git-status.log -> logs/git-status.log
+A  logs/logs-move.log
+A  logs/mcp-catalog.log
+A  logs/mcp-policy.log
+A  logs/mcp-smoke.log
+A  logs/mediator-smoke.log
+A  logs/mediator.log
+R  docs/mi-cli-reference.log -> logs/mi-cli-reference.log
+R  docs/mi-login-test.log -> logs/mi-login-test.log
+A  logs/phase3-tree.log
+A  logs/repo-check.log
+A  mcp/catalog/server.py
+A  mcp/policy/server.py
+A  mediator/server.py
+[main 5cd2282] feat: move logs to logs/ and add Phase 3 mediator, MCP servers, and two-agent scenario
+ 19 files changed, 640 insertions(+)
+ create mode 100644 agents/run_scenario.py
+ create mode 100644 logs/agent-scenario.jsonl
+ create mode 100644 logs/agent-scenario.log
+ create mode 100644 logs/git-commit.log
+ create mode 100644 logs/git-push.log
+ rename {docs => logs}/git-status.log (100%)
+ create mode 100644 logs/logs-move.log
+ create mode 100644 logs/mcp-catalog.log
+ create mode 100644 logs/mcp-policy.log
+ create mode 100644 logs/mcp-smoke.log
+ create mode 100644 logs/mediator-smoke.log
+ create mode 100644 logs/mediator.log
+ rename {docs => logs}/mi-cli-reference.log (100%)
+ rename {docs => logs}/mi-login-test.log (100%)
+ create mode 100644 logs/phase3-tree.log
+ create mode 100644 logs/repo-check.log
+ create mode 100644 mcp/catalog/server.py
+ create mode 100644 mcp/policy/server.py
+ create mode 100644 mediator/server.py
+git : To https://github.com/Kia-MahmoudiKhah/soa-assignment.git
+At line:6 char:3
++   git push origin main
++   ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (To https://gith...-assignment.git:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   202f607..5cd2282  main -> main
