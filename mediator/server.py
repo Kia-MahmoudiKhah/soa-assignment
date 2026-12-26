@@ -62,6 +62,23 @@ def forward_json(target_url: str, payload: dict, correlation_id: str) -> tuple[i
         return response.status, parsed
 
 
+def _normalize_payload(route_name: str, payload: dict) -> dict:
+    normalized = dict(payload)
+    if route_name == "catalog" and normalized.get("item") in (None, ""):
+        if normalized.get("item_id") not in (None, ""):
+            normalized["item"] = normalized["item_id"]
+    return normalized
+
+
+def _build_downstream_arguments(route_name: str, required: tuple[str, ...], payload: dict) -> dict:
+    args = {key: payload[key] for key in required}
+    if route_name == "catalog":
+        args["item_id"] = payload["item"]
+    elif route_name == "policy" and payload.get("item") not in (None, ""):
+        args["item"] = payload["item"]
+    return args
+
+
 class SynapseLiteHandler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
 
@@ -103,6 +120,8 @@ class SynapseLiteHandler(BaseHTTPRequestHandler):
 
         if not isinstance(payload, dict):
             payload = {}
+        payload = _normalize_payload(route["name"], payload)
+
         missing = [key for key in route["required"] if payload.get(key) in (None, "")]
         if missing:
             fault = {
@@ -122,7 +141,7 @@ class SynapseLiteHandler(BaseHTTPRequestHandler):
         }
         downstream_request = {
             "tool": route["tool"],
-            "arguments": {key: payload[key] for key in route["required"]},
+            "arguments": _build_downstream_arguments(route["name"], route["required"], payload),
         }
 
         try:

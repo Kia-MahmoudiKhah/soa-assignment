@@ -59,14 +59,26 @@ def run_task(task: dict) -> dict:
     pol_status, pol_mediator_body = http_json(
         "POST",
         f"{MEDIATOR_BASE}/mediate/policy",
-        payload={"action": task["action"], "risk": task["risk"]},
+        payload={"action": task["action"], "risk": task["risk"], "item": task["item"]},
         headers=headers,
     )
 
     cat_body = downstream_body(cat_mediator_body)
     pol_body = downstream_body(pol_mediator_body)
-    policy_decision = pol_body.get("result", {})
-    catalog_ok = cat_status == 200 and "result" in cat_body
+
+    catalog_result = cat_body.get("result", cat_body) if isinstance(cat_body, dict) else {}
+    if not isinstance(catalog_result, dict):
+        catalog_result = {}
+
+    raw_policy = pol_body.get("result", pol_body) if isinstance(pol_body, dict) else {}
+    policy_decision = raw_policy if isinstance(raw_policy, dict) else {}
+
+    catalog_ok = (
+        cat_status == 200
+        and "error" not in catalog_result
+        and "fault" not in catalog_result
+        and ("record" in catalog_result or "item_id" in catalog_result or "items" in catalog_result)
+    )
     policy_allowed = bool(policy_decision.get("allowed", False))
 
     if cat_status == 0 or pol_status == 0 or cat_status >= 500 or pol_status >= 500:
@@ -82,7 +94,7 @@ def run_task(task: dict) -> dict:
         "correlation_id": cid,
         "planner_task": task,
         "catalog_status": cat_status,
-        "catalog_result": cat_body.get("result", {}),
+        "catalog_result": catalog_result,
         "policy_status": pol_status,
         "policy_decision": policy_decision,
         "final_decision": final_decision,
