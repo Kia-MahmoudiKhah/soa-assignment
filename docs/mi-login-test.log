@@ -1,0 +1,9 @@
+Executed MI CLI (mi) on Sat, 26 Dec 2026 13:01:11 +0330
+[INFO]: Insecure: true
+Warning: Using --password in CLI is not secure. Use --password-stdin
+MI does not exists in dev Add it using add env
+Successfully added environment 'dev'
+Executed MI CLI (mi) on Sat, 26 Dec 2026 13:11:22 +0330
+[INFO]: Insecure: true
+[INFO]: connecting to https://localhost:9164/management/login
+Error occurred while login :  Get "https://localhost:9164/management/login": dial tcp [::1]:9164: connectex: No connection could be made because the target machine actively refused it.

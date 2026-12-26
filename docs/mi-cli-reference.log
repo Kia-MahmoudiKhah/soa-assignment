@@ -1,0 +1,19 @@
+Version: 4.7.0
+Build Date: 2026-10-13 16:03:38 UTC
+ 
+Add new environment and its related endpoints to the config file
+
+Usage:
+  mi add env [environment] [mi_management_url] [flags]
+
+Examples:
+mi add env production https://localhost:9164
+
+mi add env dev https://localhost:9164
+
+Flags:
+  -h, --help   help for env
+
+Global Flags:
+  -k, --insecure   Allow connections to SSL endpoints without certs
+      --verbose    Enable verbose mode
