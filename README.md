@@ -12,7 +12,7 @@ University of Tehran — SOA/ESB assignment demonstrating a lightweight HTTP med
 | Scenario runner | `agents/run_scenario.py` | HTTP client | Sends both catalog and policy requests through the mediator and records decisions |
 | Two-agent orchestrator | `agents/llm_agents.py` | HTTP/LLM client | Runs sequential Agent A (catalog) -> Agent B (policy) flow with deterministic gate (`--mock-llm` or live OpenAI-compatible endpoint) |
 
-The catalog and policy services expose an MCP `2025-11-25` Streamable HTTP endpoint (`/mcp` with JSON-RPC 2.0 `initialize`, `notifications/initialized`, and `Origin` validation) alongside `/tools/list` and `/tools/call`; mediator tool forwarding currently uses `/tools/call` rather than JSON-RPC `tools/call` over `/mcp`.
+The catalog and policy services expose an MCP `2025-11-25` Streamable HTTP endpoint (`/mcp` with JSON-RPC 2.0 `initialize`, `notifications/initialized`, and `Origin` validation) alongside `/tools/list` and `/tools/call`; mediator forwards tool invocations as MCP `2025-11-25` JSON-RPC 2.0 `tools/call` requests to `/mcp` while preserving correlation IDs and catalog tool selection.
 
 ## Requirements
 
