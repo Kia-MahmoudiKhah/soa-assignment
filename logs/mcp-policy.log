@@ -2,3 +2,11 @@
 {"ts": "2026-12-26T17:41:05.906034+00:00", "action": "delete", "risk": "high", "allowed": false, "reason": "blocked_by_risk_or_action_policy"}
 {"ts": "2026-12-26T17:41:06.059907+00:00", "action": "lookup", "risk": "low", "allowed": true, "reason": "approved_by_policy"}
 {"ts": "2026-12-26T17:41:06.106584+00:00", "action": "delete", "risk": "high", "allowed": false, "reason": "blocked_by_risk_or_action_policy"}
+{"ts": "2026-12-26T17:43:50.733743+00:00", "action": "lookup", "risk": "low", "item": "MI-470", "allowed": true, "reason": "approved_by_policy"}
+{"ts": "2026-12-26T17:43:58.879484+00:00", "action": "delete", "risk": "high", "item": "ESB-01", "allowed": false, "reason": "blocked_by_risk_or_action_policy"}
+{"ts": "2026-12-26T17:46:13.313581+00:00", "action": "lookup", "risk": "low", "item": "MI-470", "allowed": true, "reason": "approved_by_policy"}
+{"ts": "2026-12-26T17:46:13.330669+00:00", "action": "lookup", "risk": "low", "item": null, "allowed": true, "reason": "approved_by_policy"}
+{"ts": "2026-12-26T17:46:13.340229+00:00", "action": "delete", "risk": "high", "item": "ESB-01", "allowed": false, "reason": "blocked_by_risk_or_action_policy"}
+{"ts": "2026-12-26T17:46:13.340229+00:00", "action": "delete", "risk": "high", "item": null, "allowed": false, "reason": "blocked_by_risk_or_action_policy"}
+{"ts": "2026-12-26T17:46:13.502674+00:00", "action": "lookup", "risk": "low", "item": null, "allowed": true, "reason": "approved_by_policy"}
+{"ts": "2026-12-26T17:46:13.543756+00:00", "action": "delete", "risk": "high", "item": null, "allowed": false, "reason": "blocked_by_risk_or_action_policy"}
