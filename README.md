@@ -82,3 +82,12 @@ python agents\llm_agents.py --mock-llm
 
 - For a live OpenAI-compatible endpoint or Ollama, set `LLM_BASE_URL`, `LLM_API_KEY`, and `LLM_MODEL` and omit `--mock-llm`.
 - **WSO2 MI note:** CLI `4.7.0` verification reflects the installed CLI/catalog entry; if the management API at `localhost:9164` refuses connections, the runtime daemon was not active during that check.
+
+## Updated Architecture & Verification (MCP 2025-11-25)
+
+- **Services:** mediator/server.py (127.0.0.1:8088), mcp/catalog/server.py (127.0.0.1:8091), mcp/policy/server.py (127.0.0.1:8092).
+- **Transport:** MCP 2025-11-25 Streamable HTTP on /mcp (JSON-RPC 2.0 initialize, notifications/initialized, Origin validation, 405 on GET /mcp) alongside /tools/call mediation.
+- **Normalization & Validation:** Payload mapping for item/item_id and action/risk/item across mediator and catalog; strict missing-field validation without silent default-to-low risk.
+- **Orchestration:** agents/run_scenario.py unwraps mediator response envelopes; agents/llm_agents.py runs sequential single-process orchestration with execution_performed=false.
+- **Verified Traces (--mock-llm):** run_scenario.py T-01 (d8559def-9d58-48f0-bd8f-ed68f0e65fda) APPROVED, T-02 (d4bed247-8083-4663-a436-3cfa4271bca2) REJECTED; llm_agents.py --mock-llm T-01 (ac09bb4a-3f4c-4239-a60a-7ea70c414755) APPROVED, T-02 (3e8e7323-7885-4e1f-8c38-27570bb3ebc6) REJECTED.
+- **Note on Live LLM:** Ollama (http://127.0.0.1:11434/v1, qwen2.5:7b) was not running during final capture, so --mock-llm is the verified execution evidence.
