@@ -6,8 +6,6 @@ import urllib.request
 import uuid
 
 MEDIATOR_BASE = os.environ.get("MEDIATOR_URL", "http://127.0.0.1:8088")
-CATALOG_BASE = os.environ.get("CATALOG_URL", "http://127.0.0.1:8091")
-POLICY_BASE = os.environ.get("POLICY_URL", "http://127.0.0.1:8092")
 TRACE_PATH = os.path.join(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
     "logs",
@@ -27,7 +25,12 @@ def http_json(method: str, url: str, payload: dict | None = None, headers: dict 
             return resp.status, json.loads(raw) if raw else {}
     except urllib.error.HTTPError as exc:
         raw = exc.read().decode("utf-8")
-        return exc.code, json.loads(raw) if raw else {"error": str(exc)}
+        try:
+            return exc.code, json.loads(raw) if raw else {"error": str(exc)}
+        except json.JSONDecodeError:
+            return exc.code, {"error": raw}
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        return 0, {"error": str(exc)}
 
 
 def append_trace(record: dict) -> None:
@@ -36,42 +39,54 @@ def append_trace(record: dict) -> None:
         fh.write(json.dumps(record, ensure_ascii=False) + "\n")
 
 
+def downstream_body(mediator_body: dict) -> dict:
+    response = mediator_body.get("response", {})
+    return response if isinstance(response, dict) else {}
+
+
 def run_task(task: dict) -> dict:
     cid = str(uuid.uuid4())
     ts = datetime.datetime.now(datetime.timezone.utc).isoformat()
+    headers = {"X-Correlation-Id": cid}
 
-    # Agent 1 (Planner) -> Synapse-lite Mediator
-    med_status, med_body = http_json(
+    # All service requests go through the mediator so the correlation ID is preserved.
+    cat_status, cat_mediator_body = http_json(
         "POST",
         f"{MEDIATOR_BASE}/mediate/catalog",
-        payload={"action": task["action"], "item": task["item"], "risk": task["risk"]},
-        headers={"X-Correlation-Id": cid},
+        payload={"item": task["item"]},
+        headers=headers,
+    )
+    pol_status, pol_mediator_body = http_json(
+        "POST",
+        f"{MEDIATOR_BASE}/mediate/policy",
+        payload={"action": task["action"], "risk": task["risk"]},
+        headers=headers,
     )
 
-    # Agent 2 (Executor) -> MCP Catalog + MCP Policy
-    cat_status, cat_body = http_json(
-        "POST",
-        f"{CATALOG_BASE}/tools/call",
-        payload={"tool": "lookup_item", "arguments": {"item": task["item"]}},
-    )
-    pol_status, pol_body = http_json(
-        "POST",
-        f"{POLICY_BASE}/tools/call",
-        payload={"tool": "check_policy", "arguments": {"action": task["action"], "risk": task["risk"]}},
-    )
+    cat_body = downstream_body(cat_mediator_body)
+    pol_body = downstream_body(pol_mediator_body)
+    policy_decision = pol_body.get("result", {})
+    catalog_ok = cat_status == 200 and "result" in cat_body
+    policy_allowed = bool(policy_decision.get("allowed", False))
 
-    allowed = bool(pol_body.get("result", {}).get("allowed", False))
-    final_decision = "EXECUTED" if (med_status == 200 and cat_status == 200 and allowed) else "BLOCKED"
+    if cat_status == 0 or pol_status == 0 or cat_status >= 500 or pol_status >= 500:
+        final_decision = "ERROR"
+    elif catalog_ok and pol_status == 200 and policy_allowed:
+        # This demo evaluates and approves a request; it does not perform mutations.
+        final_decision = "APPROVED"
+    else:
+        final_decision = "REJECTED"
 
     record = {
         "ts": ts,
         "correlation_id": cid,
         "planner_task": task,
-        "mediator_status": med_status,
         "catalog_status": cat_status,
+        "catalog_result": cat_body.get("result", {}),
         "policy_status": pol_status,
-        "policy_decision": pol_body.get("result", {}),
+        "policy_decision": policy_decision,
         "final_decision": final_decision,
+        "execution_performed": False,
     }
     append_trace(record)
     return record
