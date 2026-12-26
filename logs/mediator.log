@@ -1,5 +1,16 @@
-{"ts": "2026-12-26T09:56:05.491760+00:00", "cid": "932b06be-20c6-461e-b615-762d616d68ca", "route": "catalog", "status": 200, "mode": "local-enrich"}
-{"ts": "2026-12-26T09:56:05.492966+00:00", "cid": "9a4edf89-183f-4404-86ea-436a1099eee2", "route": "catalog", "status": 400, "fault": {"fault": "SCHEMA_VALIDATION_FAILED", "detail": "Payload must be a JSON object with a non-empty 'action' field.", "correlation_id": "9a4edf89-183f-4404-86ea-436a1099eee2"}}
-{"ts": "2026-12-26T10:06:40.475235+00:00", "cid": "74876fda-05c7-4388-9636-7fef018a0bcf", "route": "catalog", "status": 200, "mode": "local-enrich"}
-{"ts": "2026-12-26T10:08:34.908483+00:00", "cid": "da7bda63-16ae-4d77-98e5-c74c72da9e68", "route": "catalog", "status": 200, "mode": "local-enrich"}
-{"ts": "2026-12-26T10:08:34.915395+00:00", "cid": "599686ad-776d-4f28-a840-72c4f85fbfaa", "route": "catalog", "status": 200, "mode": "local-enrich"}
+{"ts": "2026-12-26T17:41:05.752563+00:00", "cid": "dc79ab7f-fda1-451b-8a74-bc687c06928a", "route": "catalog", "status": 200, "mode": "forwarded", "upstream": "http://127.0.0.1:8091"}
+{"ts": "2026-12-26T17:41:05.792619+00:00", "cid": "dc79ab7f-fda1-451b-8a74-bc687c06928a", "route": "policy", "status": 200, "mode": "forwarded", "upstream": "http://127.0.0.1:8092"}
+{"ts": "2026-12-26T17:41:05.871024+00:00", "cid": "16c57915-65e2-4027-83ee-c0b7680ae918", "route": "catalog", "status": 200, "mode": "forwarded", "upstream": "http://127.0.0.1:8091"}
+{"ts": "2026-12-26T17:41:05.905038+00:00", "cid": "16c57915-65e2-4027-83ee-c0b7680ae918", "route": "policy", "status": 200, "mode": "forwarded", "upstream": "http://127.0.0.1:8092"}
+{"ts": "2026-12-26T17:41:06.043096+00:00", "cid": "b0b8bd9a-5eb1-43ed-a8fe-068f2c4573b8", "route": "catalog", "status": 200, "mode": "forwarded", "upstream": "http://127.0.0.1:8091"}
+{"ts": "2026-12-26T17:41:06.047097+00:00", "cid": "b0b8bd9a-5eb1-43ed-a8fe-068f2c4573b8", "route": "policy", "status": 200, "mode": "forwarded", "upstream": "http://127.0.0.1:8092"}
+{"ts": "2026-12-26T17:41:06.075377+00:00", "cid": "ba57b58c-cadf-4c06-963c-c54283b4e3c9", "route": "catalog", "status": 200, "mode": "forwarded", "upstream": "http://127.0.0.1:8091"}
+{"ts": "2026-12-26T17:41:06.094263+00:00", "cid": "ba57b58c-cadf-4c06-963c-c54283b4e3c9", "route": "policy", "status": 200, "mode": "forwarded", "upstream": "http://127.0.0.1:8092"}
+{"ts": "2026-12-26T17:46:13.308473+00:00", "cid": "3a348471-a3e0-4b08-9346-c6f00bff0c08", "route": "catalog", "status": 200, "mode": "forwarded", "upstream": "http://127.0.0.1:8091"}
+{"ts": "2026-12-26T17:46:13.328654+00:00", "cid": "3a348471-a3e0-4b08-9346-c6f00bff0c08", "route": "policy", "status": 200, "mode": "forwarded", "upstream": "http://127.0.0.1:8092"}
+{"ts": "2026-12-26T17:46:13.338219+00:00", "cid": "09006112-158f-4952-85ef-876b94431d5f", "route": "catalog", "status": 200, "mode": "forwarded", "upstream": "http://127.0.0.1:8091"}
+{"ts": "2026-12-26T17:46:13.340229+00:00", "cid": "09006112-158f-4952-85ef-876b94431d5f", "route": "policy", "status": 200, "mode": "forwarded", "upstream": "http://127.0.0.1:8092"}
+{"ts": "2026-12-26T17:46:13.501668+00:00", "cid": "c74be9b5-99e4-43e1-b6c4-87fb660b06e7", "route": "catalog", "status": 200, "mode": "forwarded", "upstream": "http://127.0.0.1:8091"}
+{"ts": "2026-12-26T17:46:13.502674+00:00", "cid": "c74be9b5-99e4-43e1-b6c4-87fb660b06e7", "route": "policy", "status": 200, "mode": "forwarded", "upstream": "http://127.0.0.1:8092"}
+{"ts": "2026-12-26T17:46:13.523477+00:00", "cid": "3f39b094-bee1-407c-b9be-6c3231fda08d", "route": "catalog", "status": 200, "mode": "forwarded", "upstream": "http://127.0.0.1:8091"}
+{"ts": "2026-12-26T17:46:13.533624+00:00", "cid": "3f39b094-bee1-407c-b9be-6c3231fda08d", "route": "policy", "status": 200, "mode": "forwarded", "upstream": "http://127.0.0.1:8092"}

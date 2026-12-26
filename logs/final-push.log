@@ -1,0 +1,14 @@
+﻿A  logs/final-status.log
+A  logs/phase3-git.log
+[main 0d9ac21] chore: record final Phase 3 git and status logs
+ 2 files changed, 63 insertions(+)
+ create mode 100644 logs/final-status.log
+ create mode 100644 logs/phase3-git.log
+git : To https://github.com/Kia-MahmoudiKhah/soa-assignment.git
+At line:6 char:3
++   git push origin main
++   ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (To https://gith...-assignment.git:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   5cd2282..0d9ac21  main -> main

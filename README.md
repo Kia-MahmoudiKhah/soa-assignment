@@ -70,3 +70,15 @@ With the services running, open these URLs in a browser or use `curl`:
 - Policy: `http://127.0.0.1:8092/health`
 
 The catalog and policy tool endpoints accept POST requests at `/tools/list` and `/tools/call`.
+
+## MCP JSON-RPC 2.0 & Two-Agent LLM Runner
+
+- Catalog and Policy MCP servers expose standard JSON-RPC 2.0 at `POST /mcp` (`initialize`, `notifications/initialized`, `tools/list`, `tools/call`, protocol version `2025-11-25`) in addition to legacy `/tools/list` and `/tools/call`.
+- Run the two-agent orchestrator (`Agent A: Catalog` -> A2A handoff -> `Agent B: Policy`) with:
+
+```cmd
+python agents\llm_agents.py --mock-llm
+```
+
+- For a live OpenAI-compatible endpoint or Ollama, set `LLM_BASE_URL`, `LLM_API_KEY`, and `LLM_MODEL` and omit `--mock-llm`.
+- **WSO2 MI note:** CLI `4.7.0` verification reflects the installed CLI/catalog entry; if the management API at `localhost:9164` refuses connections, the runtime daemon was not active during that check.
